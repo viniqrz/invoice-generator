@@ -1,6 +1,40 @@
 import { useState, useEffect } from 'react';
 import { InvoiceData, LineItem } from '@/types';
 
+const SAMPLE_INVOICE: InvoiceData = {
+  id: crypto.randomUUID(),
+  invoiceNumber: 'INV-2024-001',
+  date: new Date().toISOString().split('T')[0],
+  dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+  sender: {
+    name: 'Acme Corp',
+    email: 'billing@acme.com',
+    address: '123 Business Way',
+    city: 'Tech City',
+    zip: '10101',
+    country: 'United States'
+  },
+  receiver: {
+    name: 'John Doe',
+    email: 'john@example.com',
+    address: '456 residential lane',
+    city: 'Happy Valley',
+    zip: '20202',
+    country: 'United States'
+  },
+  items: [
+    { id: crypto.randomUUID(), description: 'Web Development Services', quantity: 1, rate: 2500, amount: 2500 },
+    { id: crypto.randomUUID(), description: 'UI/UX Design', quantity: 10, rate: 150, amount: 1500 },
+    { id: crypto.randomUUID(), description: 'Logo Design', quantity: 1, rate: 500, amount: 500 },
+  ],
+  subtotal: 4500,
+  taxRate: 10,
+  taxAmount: 450,
+  total: 4950,
+  currency: 'USD',
+  notes: 'Payment terms: 14 days. Thank you for your business!'
+};
+
 const EMPTY_INVOICE: InvoiceData = {
   id: crypto.randomUUID(),
   invoiceNumber: 'INV-001',
@@ -22,7 +56,7 @@ const EMPTY_INVOICE: InvoiceData = {
 export const useInvoice = () => {
   const [invoice, setInvoice] = useState<InvoiceData>(() => {
     const saved = localStorage.getItem('invoice-draft');
-    return saved ? JSON.parse(saved) : EMPTY_INVOICE;
+    return saved ? JSON.parse(saved) : SAMPLE_INVOICE;
   });
 
   useEffect(() => {
@@ -89,40 +123,7 @@ export const useInvoice = () => {
   };
 
   const loadSampleData = () => {
-    const sampleInvoice: InvoiceData = {
-      id: crypto.randomUUID(),
-      invoiceNumber: 'INV-2024-001',
-      date: new Date().toISOString().split('T')[0],
-      dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      sender: {
-        name: 'Acme Corp',
-        email: 'billing@acme.com',
-        address: '123 Business Way',
-        city: 'Tech City',
-        zip: '10101',
-        country: 'United States'
-      },
-      receiver: {
-        name: 'John Doe',
-        email: 'john@example.com',
-        address: '456 residential lane',
-        city: 'Happy Valley',
-        zip: '20202',
-        country: 'United States'
-      },
-      items: [
-        { id: crypto.randomUUID(), description: 'Web Development Services', quantity: 1, rate: 2500, amount: 2500 },
-        { id: crypto.randomUUID(), description: 'UI/UX Design', quantity: 10, rate: 150, amount: 1500 },
-        { id: crypto.randomUUID(), description: 'Logo Design', quantity: 1, rate: 500, amount: 500 },
-      ],
-      subtotal: 4500,
-      taxRate: 10,
-      taxAmount: 450,
-      total: 4950,
-      currency: 'USD',
-      notes: 'Payment terms: 14 days. Thank you for your business!'
-    };
-    setInvoice(sampleInvoice);
+    setInvoice({ ...SAMPLE_INVOICE, id: crypto.randomUUID() });
   };
 
   return {
