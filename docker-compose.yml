@@ -1,0 +1,10 @@
+services:
+  dev:
+    build: .
+    ports:
+      - "0:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
